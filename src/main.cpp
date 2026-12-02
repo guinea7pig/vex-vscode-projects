@@ -1,4 +1,3 @@
-/*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*    Module:       main.cpp                                                  */
 /*    Author:       VEX                                                       */
@@ -27,7 +26,7 @@
 using namespace vex;
 
 
-/ Include the V5 Library
+// Include the V5 Library
 #include "vex.h"
   
 // Allows for easier use of the VEX Library
@@ -61,16 +60,6 @@ brain Brain;
 
 
 // Robot configuration code.
-controller Controller1 = controller(primary);
-motor Motor3 = motor(PORT3, ratio18_1, false);
-
-motor LeftDriveSmart = motor(PORT1, ratio18_1, false);
-motor RightDriveSmart = motor(PORT2, ratio18_1, true);
-drivetrain Drivetrain = drivetrain(LeftDriveSmart, RightDriveSmart, 319.19, 295, 40, mm, 1);
-
-motor claw = motor(PORT8, ratio18_1, false);
-
-motor arm = motor(PORT4, ratio18_1, false);
 
 
 
@@ -103,11 +92,6 @@ void playVexcodeSound(const char *soundName) {
   wait(5, msec);
 }
 
-
-
-// define variable for remote controller enable/disable
-bool RemoteControlCodeEnabled = true;
-
 #pragma endregion VEXcode Generated Robot Configuration
 
 /*----------------------------------------------------------------------------*/
@@ -132,48 +116,69 @@ void  dispaly()
   //this linux boot screen is based off my hp envy
   Brain.Screen.setPenColor(green);
   //brain is 10 charcters long
-  Brain.Screen.print("mounting /home");
+  Brain.Screen.print("mounting /home/kai");
   wait(1,seconds);
   Brain.Screen.newLine();
-  Brain.Screen.print("[ok] mounted /home"); 
-  wait(1,seconds);
-  Brain.Screen.newLine();
-  Brain.Screen.print("[ok] reached target for local filesystems");
+  Brain.Screen.print("[ok] mounted /home/kai"); 
   wait(1,seconds);
   Brain.Screen.newLine();
   Brain.Screen.print("[ok] reached target for local filesystems");
   wait(1,seconds);
   Brain.Screen.newLine();
-  Brain.Screen.print("[ok] reached target for local filesystems");
+  Brain.Screen.print("[ok] loaded hardware drivers");
   wait(1,seconds);
-  Brain.Screen.newLine();
-  Brain.Screen.print("d");
-  wait(1,seconds);
-  Brain.Screen.newLine();
-  Brain.Screen.print("d");
+  Brain.Screen.print("[0%] loading vexos");
   Brain.Screen.newLine();
   wait(1,seconds);
-  Brain.Screen.print("d");
   Brain.Screen.newLine();
-  wait(1,seconds);
-  Brain.Screen.print("d");
+  Brain.Screen.print("[10%] loading vexos");
+  wait(2.3,seconds);
   Brain.Screen.newLine();
-  wait(1,seconds);
-  Brain.Screen.print("d");
+  Brain.Screen.print("20%] loading vexos");
+  wait(1.5,seconds);
   Brain.Screen.newLine();
-  wait(1,seconds);
-  Brain.Screen.print("d");
+Brain.Screen.print("30%] loading vexos");  
+wait(0.4,seconds);
   Brain.Screen.newLine();
-  wait(1,seconds);
-  Brain.Screen.print("d");
+Brain.Screen.print("40%] loading vexos");  
+  wait(0.8,seconds);
+Brain.Screen.print("50%] loading vexos"); 
   Brain.Screen.newLine();
-  wait(1,seconds);
-  
+  wait(0.5,seconds);
+Brain.Screen.print("60%] loading vexos"); 
+Brain.Screen.newLine();
+wait(0.5,seconds);
+Brain.Screen.print("[70%] loading vexos"); 
+  Brain.Screen.newLine();
+  wait(0.3,seconds);
+Brain.Screen.print("80%] loading vexos"); 
+  Brain.Screen.newLine();
+  wait(0.4,seconds);
+  Brain.Screen.newLine();
+  Brain.Screen.print("90%] loading vexos");  
+  wait(1.5,seconds);
+  Brain.Screen.newLine();
+  Brain.Screen.print("100%] loading vexos");  
+    wait(1.5,seconds);
+  Brain.Screen.newLine();
+  Brain.Screen.print("vexos loaded. loading userdata");  
+    wait(1.5,seconds);
+
+  Brain.Screen.newLine();
+  Brain.Screen.print("welcome to vex os"); 
+
+
+
+
+
+
+
+
  Brain.Screen.clearScreen();
   Brain.Screen.print("VEXcode");
 
   //Brain.Screen.clearScreen();
-  Brain.Screen.print("VEXcode");
+  Brain.Screen.print("volt");
 
 }
 
@@ -186,6 +191,7 @@ Brain.Battery.current();
 
 void movmenent()
 {
+  /*
 Drivetrain.driveFor(forward, 200, mm);
 Drivetrain.turnFor(right, 90, degrees);
 Drivetrain.driveFor(forward, 200, mm);
@@ -199,6 +205,7 @@ claw.spinFor(forward, 180, degrees);
 
 
 Drivetrain.temperature(percent);
+*/
 }
 
 void armmotor()
@@ -209,6 +216,7 @@ void armmotor()
 void Controllerinfo()
 {
 //DISPLAUS INFO ON THE CONTROLLER SCREEN
+/*
 Controller1.Screen.print("kai weavers program");
 Controller1.Screen.newLine();
 //what buttons pushing
@@ -216,7 +224,7 @@ Controller1.Screen.print("button pushed");
 
 //copy right info lol
 Controller1.Screen.print("©kai weaver 2025");
-
+*/
 }
 
 int main() {
@@ -252,9 +260,11 @@ void moterinfo()
 //motor 3// arm motor
 //motor 1//left motor 
 //motor 2 //right motor
-Motor3.position(degrees);
+//Motor3.position(degrees);
 //Drivetrain
 }
+
+
 
 
 
