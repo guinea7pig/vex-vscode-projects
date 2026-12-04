@@ -4,9 +4,9 @@
 /*    Created:      Wed Sep 25 2019                                           */
 /*    Description:  Clawbot Template (Individual Motors)                      */
 /*                                                                            */
-/*    Name:                                                                   */
-/*    Date:                                                                   */
-/*    Class:                                                                  */
+/*    Name: kai weaver                                                        */
+/*    Date: dec-4-2026 last updated                                           */
+/*    Class:robotics 2                                                        */
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 
@@ -25,12 +25,8 @@
 // Allows for easier use of the VEX Library
 using namespace vex;
 
+"
 
-// Include the V5 Library
-#include "vex.h"
-  
-// Allows for easier use of the VEX Library
-using namespace vex;
 #pragma region VEXcode Generated Robot Configuration
 // Make sure all required headers are included.
 #include <stdio.h>
@@ -60,6 +56,8 @@ brain Brain;
 
 
 // Robot configuration code.
+controller Controller1 = controller(primary);
+motor Motor1 = motor(PORT1, ratio18_1, false);
 
 
 
@@ -92,24 +90,22 @@ void playVexcodeSound(const char *soundName) {
   wait(5, msec);
 }
 
-#pragma endregion VEXcode Generated Robot Configuration
 
-/*----------------------------------------------------------------------------*/
-/*                                                                            */
-/*    Module:       main.cpp                                                  */
-/*    Author:       {author}                                                  */
-/*    Created:      {date}                                                    */
-/*    Description:  V5 project                                                */
-/*                                                                            */
-/*----------------------------------------------------------------------------*/
+
+// define variable for remote controller enable/disable
+bool RemoteControlCodeEnabled = true;
+
+#pragma endregion VEXcode Generated Robot Configuration
 
 // Include the V5 Library
 #include "vex.h"
   
 // Allows for easier use of the VEX Library
-using namespace vex;
+  using namespace vex;
+  float brain_voltage=0;
+  float brain_amps=0;
 
-void  dispaly()
+void  fake_bootup()
 {
   //init but not main screeen
   //made to look like linux boot screnn
@@ -127,8 +123,8 @@ void  dispaly()
   Brain.Screen.newLine();
   Brain.Screen.print("[ok] loaded hardware drivers");
   wait(1,seconds);
-  Brain.Screen.print("[0%] loading vexos");
   Brain.Screen.newLine();
+  Brain.Screen.print("[0%] loading vexos");
   wait(1,seconds);
   Brain.Screen.newLine();
   Brain.Screen.print("[10%] loading vexos");
@@ -137,21 +133,21 @@ void  dispaly()
   Brain.Screen.print("20%] loading vexos");
   wait(1.5,seconds);
   Brain.Screen.newLine();
-Brain.Screen.print("30%] loading vexos");  
-wait(0.4,seconds);
+  Brain.Screen.print("30%] loading vexos");  
+  wait(0.4,seconds);
   Brain.Screen.newLine();
-Brain.Screen.print("40%] loading vexos");  
+  Brain.Screen.print("40%] loading vexos");  
   wait(0.8,seconds);
-Brain.Screen.print("50%] loading vexos"); 
+  Brain.Screen.newLine();
+  Brain.Screen.print("50%] loading vexos"); 
+  wait(0.5,seconds);
+  Brain.Screen.print("60%] loading vexos"); 
   Brain.Screen.newLine();
   wait(0.5,seconds);
-Brain.Screen.print("60%] loading vexos"); 
-Brain.Screen.newLine();
-wait(0.5,seconds);
-Brain.Screen.print("[70%] loading vexos"); 
+  Brain.Screen.print("[70%] loading vexos"); 
   Brain.Screen.newLine();
   wait(0.3,seconds);
-Brain.Screen.print("80%] loading vexos"); 
+  Brain.Screen.print("80%] loading vexos"); 
   Brain.Screen.newLine();
   wait(0.4,seconds);
   Brain.Screen.newLine();
@@ -159,53 +155,52 @@ Brain.Screen.print("80%] loading vexos");
   wait(1.5,seconds);
   Brain.Screen.newLine();
   Brain.Screen.print("100%] loading vexos");  
-    wait(1.5,seconds);
+  wait(1.5,seconds);
   Brain.Screen.newLine();
   Brain.Screen.print("vexos loaded. loading userdata");  
-    wait(1.5,seconds);
-
+  wait(1.5,seconds);
   Brain.Screen.newLine();
   Brain.Screen.print("welcome to vex os"); 
-
-
-
-
-
-
-
-
- Brain.Screen.clearScreen();
-  Brain.Screen.print("VEXcode");
-
-  //Brain.Screen.clearScreen();
-  Brain.Screen.print("volt");
+  Brain.Screen.clearScreen();
+}
+void displays()
+{
+  motor_info();
+  battery_info_display();
+}
+void battery_info_display()
+{
+  Brain.Screen.drawRectangle(0, 0, 10, 10);
+  Brain.Screen.setCursor(1, 10);
+  Brain.Screen.print("Power info");
+  Brain.Screen.newLine();
+  Brain.Screen.print("voltage: %f "brain_voltage);
+  Brain.Screen.newLine();
+  Brain.Screen.print("Amps: %f "brain_amps);
 
 }
 
-void battery1()
+void get_battery_info()
 {
-Brain.Battery.voltage(volt);
-Brain.Battery.current(amp);
-Brain.Battery.current();
+  brain_voltage=Brain.Battery.voltage(volt);
+  brain_amps=Brain.Battery.current(amp);
+  ///Brain.Battery.capacity() dont know what value this returens
 }
 
 void movmenent()
 {
   /*
-Drivetrain.driveFor(forward, 200, mm);
-Drivetrain.turnFor(right, 90, degrees);
-Drivetrain.driveFor(forward, 200, mm);
-Drivetrain.turnFor(right, 90, degrees);
-Drivetrain.driveFor(forward, 200, mm);
-Drivetrain.turnFor(right, 90, degrees);
-Drivetrain.driveFor(forward, 200, mm);
-Motor3.spinFor(forward, 180, degrees);
-claw.spinFor(forward, 180, degrees);
-
-
-
-Drivetrain.temperature(percent);
-*/
+  Drivetrain.driveFor(forward, 200, mm);
+  Drivetrain.turnFor(right, 90, degrees);
+  Drivetrain.driveFor(forward, 200, mm);
+  Drivetrain.turnFor(right, 90, degrees);
+  Drivetrain.driveFor(forward, 200, mm);
+  Drivetrain.turnFor(right, 90, degrees);
+  Drivetrain.driveFor(forward, 200, mm);
+  Motor3.spinFor(forward, 180, degrees);
+  claw.spinFor(forward, 180, degrees);
+  Drivetrain.temperature(percent);
+  */
 }
 
 void armmotor()
@@ -215,16 +210,14 @@ void armmotor()
 
 void Controllerinfo()
 {
-//DISPLAUS INFO ON THE CONTROLLER SCREEN
-/*
-Controller1.Screen.print("kai weavers program");
-Controller1.Screen.newLine();
-//what buttons pushing
-Controller1.Screen.print("button pushed");
+  //DISPLAUS INFO ON THE CONTROLLER SCREEN
+  Controller1.Screen.print("kai weavers program");
+  Controller1.Screen.newLine();
+  //what buttons pushing
+  Controller1.Screen.print("button pushed");
 
-//copy right info lol
-Controller1.Screen.print("©kai weaver 2025");
-*/
+  //copy right info lol
+  Controller1.Screen.print("©kai weaver 2026");
 }
 
 int main() {
@@ -233,38 +226,21 @@ int main() {
   printf("project started");
   // Begin project code
   //calling stuff
-  dispaly();
-  //want to wait for intial boot u
+  fake_bootup();
+  get_battery_info();
+  display();
   movmenent();
   Controllerinfo();
-
-}
-
-
-
-void mainui()
-{
-  
-}
-
-void battery()
-{
-Brain.Battery.voltage(volt);
-Brain.Battery.current(amp);
-Brain.Battery.capacity();
 }
 
 
 void moterinfo()
 {
-//motor 3// arm motor
-//motor 1//left motor 
-//motor 2 //right motor
-//Motor3.position(degrees);
-//Drivetrain
+  //motor 3// arm motor
+  //motor 1//left motor 
+  //motor 2 //right motor
+  //Motor3.position(degrees);
 }
-
-
 
 
 
