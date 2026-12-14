@@ -25,7 +25,7 @@
 // Allows for easier use of the VEX Library
 using namespace vex;
 
-"
+
 
 #pragma region VEXcode Generated Robot Configuration
 // Make sure all required headers are included.
@@ -130,31 +130,32 @@ void  fake_bootup()
   Brain.Screen.print("[10%] loading vexos");
   wait(2.3,seconds);
   Brain.Screen.newLine();
-  Brain.Screen.print("20%] loading vexos");
+  Brain.Screen.print("[20%] loading vexos");
   wait(1.5,seconds);
   Brain.Screen.newLine();
-  Brain.Screen.print("30%] loading vexos");  
+  Brain.Screen.print("[30%] loading vexos");  
   wait(0.4,seconds);
   Brain.Screen.newLine();
-  Brain.Screen.print("40%] loading vexos");  
+  Brain.Screen.print("[40%] loading vexos");  
   wait(0.8,seconds);
   Brain.Screen.newLine();
-  Brain.Screen.print("50%] loading vexos"); 
+  Brain.Screen.print("[50%] loading vexos"); 
+  Brain.Screen.newLine();
   wait(0.5,seconds);
-  Brain.Screen.print("60%] loading vexos"); 
+  Brain.Screen.print("[60%] loading vexos"); 
   Brain.Screen.newLine();
   wait(0.5,seconds);
   Brain.Screen.print("[70%] loading vexos"); 
   Brain.Screen.newLine();
   wait(0.3,seconds);
-  Brain.Screen.print("80%] loading vexos"); 
+  Brain.Screen.print("[80%] loading vexos"); 
   Brain.Screen.newLine();
   wait(0.4,seconds);
   Brain.Screen.newLine();
-  Brain.Screen.print("90%] loading vexos");  
+  Brain.Screen.print("[90%] loading vexos");  
   wait(1.5,seconds);
   Brain.Screen.newLine();
-  Brain.Screen.print("100%] loading vexos");  
+  Brain.Screen.print("[100%] loading vexos");  
   wait(1.5,seconds);
   Brain.Screen.newLine();
   Brain.Screen.print("vexos loaded. loading userdata");  
@@ -163,28 +164,49 @@ void  fake_bootup()
   Brain.Screen.print("welcome to vex os"); 
   Brain.Screen.clearScreen();
 }
-void displays()
+
+void motor_info()
 {
-  motor_info();
-  battery_info_display();
+  Brain.Screen.drawRectangle(0, 0, 225, 65);
+  Brain.Screen.setCursor(1,2);
+ / Brain.Screen.print("Power info:");
+  Brain.Screen.newLine();
+  Brain.Screen.setCursor(2,2);
+ // Brain.Screen.print("voltage: %f ",brain_voltage);
+  Brain.Screen.newLine();
+  Brain.Screen.setCursor(3,2);
+  //Brain.Screen.print("Amps: %f ",brain_amps);
 }
+
 void battery_info_display()
 {
-  Brain.Screen.drawRectangle(0, 0, 10, 10);
-  Brain.Screen.setCursor(1, 10);
-  Brain.Screen.print("Power info");
+  Brain.Screen.drawRectangle(0, 0, 225, 65);
+  Brain.Screen.setCursor(1,2);
+  Brain.Screen.print("Power info:");
   Brain.Screen.newLine();
-  Brain.Screen.print("voltage: %f "brain_voltage);
+  Brain.Screen.setCursor(2,2);
+  Brain.Screen.print("voltage: %f ",brain_voltage);
   Brain.Screen.newLine();
-  Brain.Screen.print("Amps: %f "brain_amps);
+  Brain.Screen.setCursor(3,2);
+  Brain.Screen.print("Amps: %f ",brain_amps);
 
 }
 
 void get_battery_info()
 {
+  //while (1) 
+  // {
   brain_voltage=Brain.Battery.voltage(volt);
   brain_amps=Brain.Battery.current(amp);
+  //}
   ///Brain.Battery.capacity() dont know what value this returens
+}
+
+void displays()
+{
+  get_battery_info();
+  motor_info();
+  battery_info_display();
 }
 
 void movmenent()
@@ -227,20 +249,11 @@ int main() {
   // Begin project code
   //calling stuff
   fake_bootup();
-  get_battery_info();
-  display();
+  displays();
   movmenent();
   Controllerinfo();
 }
 
-
-void moterinfo()
-{
-  //motor 3// arm motor
-  //motor 1//left motor 
-  //motor 2 //right motor
-  //Motor3.position(degrees);
-}
 
 
 
