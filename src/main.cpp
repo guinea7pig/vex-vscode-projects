@@ -35,9 +35,6 @@ using namespace vex;
 #include <math.h>
 #include <string.h>
 
-
-#include "vex.h"
-
 using namespace vex;
 
 // Brain should be defined by default
@@ -57,7 +54,13 @@ brain Brain;
 
 // Robot configuration code.
 controller Controller1 = controller(primary);
-motor Motor1 = motor(PORT1, ratio18_1, false);
+motor leftMotorA = motor(PORT4, ratio18_1, false);
+motor leftMotorB = motor(PORT6, ratio18_1, false);
+motor_group LeftDriveSmart = motor_group(leftMotorA, leftMotorB);
+motor rightMotorA = motor(PORT3, ratio18_1, true);
+motor rightMotorB = motor(PORT1, ratio18_1, true);
+motor_group RightDriveSmart = motor_group(rightMotorA, rightMotorB);
+drivetrain Drivetrain = drivetrain(LeftDriveSmart, RightDriveSmart, 319.19, 295, 40, mm, 1);
 
 
 
@@ -104,6 +107,12 @@ bool RemoteControlCodeEnabled = true;
   using namespace vex;
   float brain_voltage=0;
   float brain_amps=0;
+  float train_amps=0
+
+void move()
+{
+  Drivetrain.driveFor(reverse, 24, inches);
+}
 
 void  fake_bootup()
 {
@@ -112,6 +121,7 @@ void  fake_bootup()
   //this linux boot screen is based off my hp envy
   Brain.Screen.setPenColor(green);
   //brain is 10 charcters long
+  move();
   Brain.Screen.print("mounting /home/kai");
   wait(1,seconds);
   Brain.Screen.newLine();
@@ -165,11 +175,13 @@ void  fake_bootup()
   Brain.Screen.clearScreen();
 }
 
+
+
 void motor_info()
 {
-  Brain.Screen.drawRectangle(0, 0, 225, 65);
+  Brain.Screen.drawRectangle(100, 0, 225, 65);
   Brain.Screen.setCursor(1,2);
- / Brain.Screen.print("Power info:");
+  Brain.Screen.print("Power info:");
   Brain.Screen.newLine();
   Brain.Screen.setCursor(2,2);
  // Brain.Screen.print("voltage: %f ",brain_voltage);
@@ -192,43 +204,34 @@ void battery_info_display()
 
 }
 
+
 void get_battery_info()
 {
-  //while (1) 
   // {
   brain_voltage=Brain.Battery.voltage(volt);
   brain_amps=Brain.Battery.current(amp);
-  //}
-  ///Brain.Battery.capacity() dont know what value this returens
+}
+
+void get_moter_info()
+{
+  Drivetrain.velocity(percent); 
+  Drivetrain.current(amp);
+  Drivetrain.torque(Nm);
+  Drivetrain.efficiency();
+  Drivetrain.power();
+  Drivetrain.temperature(percent);
 }
 
 void displays()
-{
+{  
   get_battery_info();
   motor_info();
+  get_moter_info;
   battery_info_display();
+  motor_info();
+
 }
 
-void movmenent()
-{
-  /*
-  Drivetrain.driveFor(forward, 200, mm);
-  Drivetrain.turnFor(right, 90, degrees);
-  Drivetrain.driveFor(forward, 200, mm);
-  Drivetrain.turnFor(right, 90, degrees);
-  Drivetrain.driveFor(forward, 200, mm);
-  Drivetrain.turnFor(right, 90, degrees);
-  Drivetrain.driveFor(forward, 200, mm);
-  Motor3.spinFor(forward, 180, degrees);
-  claw.spinFor(forward, 180, degrees);
-  Drivetrain.temperature(percent);
-  */
-}
-
-void armmotor()
-{
-  
-}
 
 void Controllerinfo()
 {
@@ -243,18 +246,27 @@ void Controllerinfo()
 }
 
 int main() {
+
   // Initializing Robot Configuration. DO NOT REMOVE!
   vexcodeInit();
-  printf("project started");
+      
+const double targetCycleMs = 10.0; 
+fake_bootup();
+    while (true) {
+      int64_t startTime = Brain.Timer.systemHighResolution(); 
   // Begin project code
   //calling stuff
-  fake_bootup();
-  displays();
-  movmenent();
+
+
   Controllerinfo();
+  
+        uint64_t endTime = Brain.Timer.systemHighResolution();
+        double execTimeMs = (endTime - startTime) / 1000.0;
+        double loopLoadPct = (execTimeMs / targetCycleMs) * 100.0;
+       displays();
+        double sleepTime = targetCycleMs - execTimeMs;
+        if (sleepTime > 0) {
+        wait(sleepTime, msec);
+        }
 }
-
-
-
-
-
+}
